@@ -25,7 +25,7 @@ mt$carro <- factor(mt$carro, levels = mt$carro)
 mt$sinal <- ifelse(mt$z > 0, "Acima da média", "Abaixo da média")
 p2 <- ggplot(mt, aes(z, carro, fill = sinal)) +
   geom_col(width = 0.75) +
-  scale_fill_manual(values = unname(econolab_colors[c("vermelho", "verde")])) +
+  scale_fill_manual(values = unname(econolab_colors[c("laranja_claro", "azul_claro")])) +
   labs(title = "CONSUMO RELATIVO DE COMBUSTÍVEL", subtitle = "Desvio padrão em relação à média",
        x = NULL, y = NULL, caption = "Fonte: mtcars. Elaboração: Econolab/UFABC") +
   theme_econolab(dark = TRUE)

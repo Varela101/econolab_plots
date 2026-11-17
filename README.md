@@ -29,6 +29,9 @@ Cores extraídas das publicações do [@econolab.ufabc](https://www.instagram.co
 | verde | `#197A49` | valores positivos |
 | rosa | `#FBA5A4` | |
 | laranja | `#C4622D` | 7ª cor da paleta `main` |
+| laranja_claro | `#E8894F` | paleta `dark` |
+| lilas | `#B39DDB` | paleta `dark` |
+| verde_claro | `#5FBF8A` | positivos no tema escuro |
 | vermelho | `#C0392B` | valores negativos |
 
 Paletas em `econolab_palettes`: `main`, `dark` (para fundo marinho), `azul`, `verde`, `vermelho_verde`, `bege_azul`.

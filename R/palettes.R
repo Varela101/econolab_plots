@@ -19,6 +19,10 @@ econolab_colors <- c(
   cinza_escuro  = "#6B7A8F",
   rosa_escura   = "#B5525C",
   laranja       = "#C4622D",
+  # versoes claras para fundo marinho (contraste >= 3:1, WCAG)
+  laranja_claro = "#E8894F",
+  lilas         = "#B39DDB",
+  verde_claro   = "#5FBF8A",
   vermelho     = "#C0392B", # valores negativos
   cinza_claro  = "#D9D9D9",
   preto        = "#1A1A1A",
@@ -31,7 +35,8 @@ econolab_palettes <- list(
   # categorias para fundo branco: todas com contraste >= 3:1 (WCAG)
   main  = unname(econolab_colors[c("azul_escuro", "azul_medio", "areia_escura", "cinza_escuro", "rosa_escura", "verde", "laranja")]),
   # versao para fundo marinho (posts)
-  dark  = unname(econolab_colors[c("azul_claro", "bege", "verde_salvia", "azul", "rosa", "verde")]),
+  # categorias para fundo marinho: todas com contraste >= 5:1
+  dark  = unname(econolab_colors[c("azul_claro", "bege", "laranja_claro", "verde_salvia", "rosa", "lilas")]),
   # sequenciais
   azul  = c("#E3EFF8", "#A9CFE7", "#69ADD4", "#0C5A9D", "#084179", "#09125A"),
   verde = c("#E4EEE8", "#B9D0C1", "#8FAF9B", "#4F9370", "#197A49"),
