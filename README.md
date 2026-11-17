@@ -13,7 +13,29 @@ ggplot(mtcars, aes(wt, mpg, color = factor(cyl))) +
   theme_econolab()
 ```
 
-> ⚠️ A paleta em `R/palettes.R` é **provisória** e deve ser substituída pelas cores oficiais do laboratório.
+## Paleta
+
+Cores extraídas das publicações do [@econolab.ufabc](https://www.instagram.com/econolab.ufabc/):
+
+| Nome | Hex | Uso |
+|---|---|---|
+| marinho | `#09125A` | fundo dos posts / logo |
+| azul_escuro | `#084179` | cabeçalhos, série principal |
+| azul | `#0C5A9D` | |
+| azul_claro | `#69ADD4` | "LAB" do logo |
+| bege | `#EADCC1` | "ECONO" do logo |
+| areia | `#C9B48A` | |
+| verde_salvia | `#8FAF9B` | subtítulos |
+| verde | `#197A49` | valores positivos |
+| rosa | `#FBA5A4` | |
+| vermelho | `#C0392B` | valores negativos |
+
+Paletas em `econolab_palettes`: `main`, `dark` (para fundo marinho), `azul`, `verde`, `vermelho_verde`, `bege_azul`.
+
+Para o visual dos posts do Instagram use `theme_econolab(dark = TRUE)` com `scale_*_econolab_d("dark")`.
+A tipografia dos posts é condensada; para replicá-la instale a fonte
+[Barlow Condensed](https://fonts.google.com/specimen/Barlow+Condensed) e use
+`theme_econolab(base_family = "Barlow Condensed")`.
 
 ## Créditos e inspiração
 

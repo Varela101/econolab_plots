@@ -1,25 +1,35 @@
-# PALETA PROVISORIA: substitua os hex pelas cores reais do Econolab
-# (extraidas das postagens do Instagram @econolab.ufabc).
+# Cores extraidas das postagens do Instagram @econolab.ufabc (2026).
 
 #' Cores individuais do Econolab
 #' @export
 econolab_colors <- c(
-  azul     = "#1B3A6B",
-  verde    = "#2E9E6A",
-  amarelo  = "#F2B705",
-  laranja  = "#E3662B",
-  ciano    = "#2BA9C4",
-  cinza    = "#6B7280",
-  cinza_claro = "#E5E7EB",
-  preto    = "#1A1A1A",
-  branco   = "#FFFFFF"
+  marinho      = "#09125A", # fundo dos posts e do logo
+  azul_escuro  = "#084179", # cabecalhos, serie principal
+  azul         = "#0C5A9D",
+  azul_claro   = "#69ADD4", # "LAB" do logo
+  bege         = "#EADCC1", # "ECONO" do logo
+  areia        = "#C9B48A",
+  verde_salvia = "#8FAF9B",
+  verde        = "#197A49",
+  cinza_azul   = "#8C9AAB",
+  rosa         = "#FBA5A4",
+  vermelho     = "#C0392B", # valores negativos
+  cinza_claro  = "#D9D9D9",
+  preto        = "#1A1A1A",
+  branco       = "#FFFFFF"
 )
 
 #' Paletas do Econolab
 #' @export
 econolab_palettes <- list(
-  main     = unname(econolab_colors[c("azul", "verde", "amarelo", "laranja", "ciano", "cinza")]),
-  azul     = c("#DCE6F2", "#9DB4D6", "#5C7FB3", "#1B3A6B", "#0E1F3A"),
-  verde    = c("#DDF3E8", "#9ED8BB", "#5DBE8F", "#2E9E6A", "#17603F"),
-  azul_amarelo = c("#1B3A6B", "#5C7FB3", "#F2F2F2", "#F7D36B", "#F2B705")
+  # categorias, na ordem usada nos graficos dos boletins
+  main  = unname(econolab_colors[c("azul_escuro", "azul_claro", "areia", "cinza_azul", "verde_salvia", "verde", "rosa")]),
+  # versao para fundo marinho (posts)
+  dark  = unname(econolab_colors[c("azul_claro", "bege", "verde_salvia", "azul", "rosa", "verde")]),
+  # sequenciais
+  azul  = c("#E3EFF8", "#A9CFE7", "#69ADD4", "#0C5A9D", "#084179", "#09125A"),
+  verde = c("#E4EEE8", "#B9D0C1", "#8FAF9B", "#4F9370", "#197A49"),
+  # divergentes (negativo -> positivo)
+  vermelho_verde = c("#C0392B", "#FBA5A4", "#F2F2F2", "#8FAF9B", "#197A49"),
+  bege_azul      = c("#C9B48A", "#EADCC1", "#F2F2F2", "#69ADD4", "#084179")
 )
