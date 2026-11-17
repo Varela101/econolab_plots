@@ -13,6 +13,12 @@ econolab_colors <- c(
   verde        = "#197A49",
   cinza_azul   = "#8C9AAB",
   rosa         = "#FBA5A4",
+  # versoes escurecidas para fundo branco (contraste >= 3:1, WCAG)
+  azul_medio    = "#3F86BF",
+  areia_escura  = "#8C6D3F",
+  cinza_escuro  = "#6B7A8F",
+  rosa_escura   = "#B5525C",
+  salvia_escura = "#5E7F6B",
   vermelho     = "#C0392B", # valores negativos
   cinza_claro  = "#D9D9D9",
   preto        = "#1A1A1A",
@@ -22,8 +28,8 @@ econolab_colors <- c(
 #' Paletas do Econolab
 #' @export
 econolab_palettes <- list(
-  # categorias, na ordem usada nos graficos dos boletins
-  main  = unname(econolab_colors[c("azul_escuro", "azul_claro", "areia", "cinza_azul", "verde_salvia", "verde", "rosa")]),
+  # categorias para fundo branco: todas com contraste >= 3:1 (WCAG)
+  main  = unname(econolab_colors[c("azul_escuro", "azul_medio", "areia_escura", "cinza_escuro", "rosa_escura", "verde", "salvia_escura")]),
   # versao para fundo marinho (posts)
   dark  = unname(econolab_colors[c("azul_claro", "bege", "verde_salvia", "azul", "rosa", "verde")]),
   # sequenciais
