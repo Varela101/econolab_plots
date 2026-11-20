@@ -2,8 +2,16 @@
 
 Pacote R com a identidade visual do **Econolab (UFABC)** para `ggplot2`.
 
+## Instalação
+
 ```r
-# remotes::install_github("varela101/econolab_plots")
+install.packages("remotes")   # só na primeira vez
+remotes::install_github("Varela101/econolab_plots")
+```
+
+## Uso
+
+```r
 library(ggplot2); library(econolabplots)
 
 ggplot(mtcars, aes(wt, mpg, color = factor(cyl))) +
