@@ -1,0 +1,15 @@
+Package: econolabplots
+Type: Package
+Title: Econolab (UFABC) Themed 'ggplot2' Extensions
+Version: 0.1.0
+Authors@R: c(
+    person("Econolab", "UFABC", email = "TROCAR@exemplo.com", role = c("aut", "cre", "cph"))
+  )
+Description: Provides the visual identity of Econolab (UFABC) for 'ggplot2':
+    a theme, brand color palettes, and discrete and continuous scales.
+    Design inspired by the 'insperplot' package by Vinicius Oike
+    <https://github.com/inspercidades/insperplot>.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: ggplot2 (>= 3.5.0), scales
