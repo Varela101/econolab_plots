@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box}body{margin:0;font-family:"DejaVu Sans",sans-serif;font-size:8.6pt;color:#1A1A1A;width:297mm;height:210mm}
+header{background:#09125A;color:#fff;padding:5mm 9mm;display:flex;align-items:center;gap:6mm}
+.logo{font:800 26pt/1 "DejaVu Sans Condensed",sans-serif;letter-spacing:-0.5pt}.logo b{color:#EADCC1}.logo span{color:#69ADD4}
+header p{margin:0;font-size:9pt}header small{color:#B9D0C1}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;padding:5mm 9mm}
+h2{font:700 10.5pt "DejaVu Sans Condensed";color:#fff;background:#084179;margin:0 0 2mm;padding:1.2mm 2.5mm;text-transform:uppercase;letter-spacing:.4pt}
+section{margin-bottom:4mm}pre{background:#F1F4F8;border-left:3px solid #69ADD4;margin:1.5mm 0;padding:2mm 2.5mm;font-size:7.6pt;white-space:pre-wrap;line-height:1.35}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:7.6pt}p{margin:1mm 0}
+table{border-collapse:collapse;width:100%;font-size:7.8pt}td{padding:.9mm 1mm;border-bottom:1px solid #E3E7EC;vertical-align:top}
+.sws{display:grid;grid-template-columns:repeat(4,1fr);gap:1mm}.sw{padding:1.3mm;border-radius:1.5mm;font-size:6.6pt;display:flex;flex-direction:column}.sw span{opacity:.85}
+.pr{display:flex;align-items:center;gap:2mm;margin:1.1mm 0}.pr code{width:27mm}.bar{display:flex;flex:1;height:5mm;border-radius:1.2mm;overflow:hidden}.bar i{flex:1}
+.dark{background:#09125A;color:#fff;padding:2mm 2.5mm;border-radius:1.5mm}
+ul{margin:1mm 0;padding-left:4mm}li{margin:.6mm 0}footer{position:absolute;bottom:3mm;left:9mm;right:9mm;font-size:6.6pt;color:#6B7A8F;display:flex;justify-content:space-between}
+</style></head><body>
+<header><div class="logo"><b>ECONO</b><span>LAB</span></div><div><p><b>econolabplots</b> · cheatsheet</p><small>Identidade visual do Laboratório de Conjuntura e Dados Econômicos (UFABC) para ggplot2</small></div></header>
+<div class="grid">
+<div>
+<section><h2>Instalação</h2><pre>install.packages("remotes")
+remotes::install_github("Varela101/econolab_plots")
+
+library(ggplot2)
+library(econolabplots)</pre></section>
+<section><h2>Receita básica</h2><pre>ggplot(df, aes(x, y, color = grupo)) +
+  geom_line(linewidth = 1) +
+  scale_color_econolab_d() +
+  labs(title    = "TÍTULO EM CAIXA ALTA",
+       subtitle = "Unidade ou recorte",
+       caption  = "Fonte: ... Elaboração: Econolab/UFABC") +
+  theme_econolab()</pre></section>
+<section><h2>Tema</h2><table>
+<tr><td><code>theme_econolab()</code></td><td>Fundo branco: boletins e relatórios</td></tr>
+<tr><td><code>dark = TRUE</code></td><td>Fundo marinho: posts do Instagram</td></tr>
+<tr><td><code>base_size = 12</code></td><td>Tamanho base do texto (16+ para slides)</td></tr>
+<tr><td><code>base_family</code></td><td><code>"Barlow Condensed"</code> imita os posts</td></tr></table>
+<p style="margin-top:2mm">Ajustes finos: some <code>+ theme(...)</code> depois do tema.</p></section>
+<section><h2>Salvar</h2><pre>ggsave("grafico.png", width = 8, height = 5, dpi = 300)
+ggsave("post.png", width = 5, height = 5, dpi = 300)  # Instagram</pre></section>
+</div>
+<div>
+<section><h2>Escalas</h2><table>
+<tr><td><code>scale_color_econolab_d(palette)</code></td><td>Categorias: pontos, linhas</td></tr>
+<tr><td><code>scale_fill_econolab_d(palette)</code></td><td>Categorias: barras, áreas</td></tr>
+<tr><td><code>scale_color_econolab_c(palette)</code></td><td>Contínuo: pontos, linhas</td></tr>
+<tr><td><code>scale_fill_econolab_c(palette)</code></td><td>Contínuo: mapas de calor</td></tr></table>
+<p>Aceitam os argumentos do ggplot2: <code>name</code>, <code>labels</code>, <code>limits</code>…</p></section>
+<section><h2>Paletas · <code>econolab_palettes</code></h2><div class="pr"><code>"main"</code><div class="bar"><i style="background:#084179"></i><i style="background:#3F86BF"></i><i style="background:#8C6D3F"></i><i style="background:#6B7A8F"></i><i style="background:#B5525C"></i><i style="background:#197A49"></i><i style="background:#C4622D"></i></div></div><div class="pr"><code>"dark"</code><div class="bar"><i style="background:#69ADD4"></i><i style="background:#EADCC1"></i><i style="background:#E8894F"></i><i style="background:#8FAF9B"></i><i style="background:#FBA5A4"></i><i style="background:#B39DDB"></i></div></div><div class="pr"><code>"azul"</code><div class="bar"><i style="background:#E3EFF8"></i><i style="background:#A9CFE7"></i><i style="background:#69ADD4"></i><i style="background:#0C5A9D"></i><i style="background:#084179"></i><i style="background:#09125A"></i></div></div><div class="pr"><code>"verde"</code><div class="bar"><i style="background:#E4EEE8"></i><i style="background:#B9D0C1"></i><i style="background:#8FAF9B"></i><i style="background:#4F9370"></i><i style="background:#197A49"></i></div></div><div class="pr"><code>"vermelho_verde"</code><div class="bar"><i style="background:#C0392B"></i><i style="background:#FBA5A4"></i><i style="background:#F2F2F2"></i><i style="background:#8FAF9B"></i><i style="background:#197A49"></i></div></div><div class="pr"><code>"bege_azul"</code><div class="bar"><i style="background:#C9B48A"></i><i style="background:#EADCC1"></i><i style="background:#F2F2F2"></i><i style="background:#69ADD4"></i><i style="background:#084179"></i></div></div>
+<table style="margin-top:1.5mm"><tr><td><b>main</b></td><td>categorias, fundo branco (padrão de <code>_d</code>)</td></tr>
+<tr><td><b>dark</b></td><td>categorias, fundo marinho</td></tr>
+<tr><td><b>azul · verde</b></td><td>sequenciais (padrão de <code>_c</code>: azul)</td></tr>
+<tr><td><b>vermelho_verde · bege_azul</b></td><td>divergentes: dados com ponto médio</td></tr></table></section>
+<section><h2>Positivo / negativo</h2><pre>ggplot(df, aes(saldo, municipio, fill = saldo > 0)) +
+  geom_col() +
+  scale_fill_manual(values = unname(
+    econolab_colors[c("vermelho", "verde")])) +
+  theme_econolab()</pre>
+<p>No tema escuro use <code>c("laranja_claro", "azul_claro")</code>: seguro para daltonismo.</p></section>
+</div>
+<div>
+<section><h2>Cores · <code>econolab_colors</code></h2><div class="sws"><div class="sw" style="background:#09125A;color:#fff"><b>marinho</b><span>#09125A</span></div><div class="sw" style="background:#084179;color:#fff"><b>azul_escuro</b><span>#084179</span></div><div class="sw" style="background:#0C5A9D;color:#fff"><b>azul</b><span>#0C5A9D</span></div><div class="sw" style="background:#3F86BF;color:#fff"><b>azul_medio</b><span>#3F86BF</span></div><div class="sw" style="background:#69ADD4;color:#1A1A1A"><b>azul_claro</b><span>#69ADD4</span></div><div class="sw" style="background:#EADCC1;color:#1A1A1A"><b>bege</b><span>#EADCC1</span></div><div class="sw" style="background:#C9B48A;color:#1A1A1A"><b>areia</b><span>#C9B48A</span></div><div class="sw" style="background:#8C6D3F;color:#fff"><b>areia_escura</b><span>#8C6D3F</span></div><div class="sw" style="background:#8FAF9B;color:#1A1A1A"><b>verde_salvia</b><span>#8FAF9B</span></div><div class="sw" style="background:#197A49;color:#fff"><b>verde</b><span>#197A49</span></div><div class="sw" style="background:#5FBF8A;color:#1A1A1A"><b>verde_claro</b><span>#5FBF8A</span></div><div class="sw" style="background:#8C9AAB;color:#fff"><b>cinza_azul</b><span>#8C9AAB</span></div><div class="sw" style="background:#6B7A8F;color:#fff"><b>cinza_escuro</b><span>#6B7A8F</span></div><div class="sw" style="background:#FBA5A4;color:#1A1A1A"><b>rosa</b><span>#FBA5A4</span></div><div class="sw" style="background:#B5525C;color:#fff"><b>rosa_escura</b><span>#B5525C</span></div><div class="sw" style="background:#C4622D;color:#fff"><b>laranja</b><span>#C4622D</span></div><div class="sw" style="background:#E8894F;color:#1A1A1A"><b>laranja_claro</b><span>#E8894F</span></div><div class="sw" style="background:#B39DDB;color:#1A1A1A"><b>lilas</b><span>#B39DDB</span></div><div class="sw" style="background:#C0392B;color:#fff"><b>vermelho</b><span>#C0392B</span></div></div>
+<pre>geom_col(fill = econolab_colors[["azul_escuro"]])</pre></section>
+<section><h2>Acessibilidade</h2><ul>
+<li><b>main</b> tem contraste ≥ 3:1 sobre branco; <b>dark</b> ≥ 6,5:1 sobre marinho (WCAG 2.2).</li>
+<li>Cores claras (bege, areia, rosa, azul_claro) <b>só sobre o marinho</b>.</li>
+<li>Prefira até <b>5 categorias</b>; rotule as séries direto no gráfico quando der.</li>
+<li>Não use só a cor para indicar sinal: escreva <b>+356 / −203</b>.</li>
+<li>Evite verde × vermelho no fundo escuro.</li></ul></section>
+<section class="dark"><b>Padrão de textos</b><br>Título: caixa alta, negrito · Subtítulo e fonte: itálico · Caption sempre com <i>Fonte</i> e <i>Elaboração: Econolab/UFABC</i></section>
+</div></div>
+<footer><span>econolabplots · Econolab UFABC</span><span>Inspirado no pacote insperplot (Vinicius Oike, Insper, MIT)</span></footer>
+</body></html>

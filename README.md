@@ -2,6 +2,10 @@
 
 Pacote R com a identidade visual do **Econolab (UFABC)** para `ggplot2`.
 
+## Cheatsheet
+
+[![cheatsheet](cheatsheet/econolabplots_cheatsheet.png)](cheatsheet/econolabplots_cheatsheet.pdf)
+
 ## Instalação
 
 ```r
